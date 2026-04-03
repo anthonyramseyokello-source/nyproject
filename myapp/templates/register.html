@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- HERO HEADER -->
+    <div class="text-center p-5 text-white shadow-lg"
+         style="background: linear-gradient(to right, #0f172a, #1d4ed8); border-radius: 15px;">
+        <h2 class="fw-bold">📝 St Jude Satellite SHG Registration</h2>
+        <p class="mt-2">Join the group and start your savings journey with discipline and trust</p>
+    </div>
+
+    <!-- INFORMATION SECTION -->
+    <div class="card mt-4 p-4 shadow-sm">
+        <h4>📌 Membership Information</h4>
+        <p>
+            Please ensure all details are correct. Membership in St Jude Satellite SHG is based on
+            trust, commitment, and active participation in savings and group activities.
+        </p>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div class="card mt-3 p-4 shadow-sm">
+
+        <h4 class="mb-3">🧾 Member Registration Form</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label><strong>Full Name</strong></label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label><strong>KRA PIN</strong></label>
+                <input type="text" name="kra" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label><strong>Next of Kin</strong></label>
+                <input type="text" name="kin" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label><strong>Initial Contribution (Ksh)</strong></label>
+                <input type="number" name="amount" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Register Member
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ACCOUNT DETAILS -->
+    <div class="card mt-4 p-4 text-center shadow-sm">
+
+        <h5>🏦 Official SHG Account Details</h5>
+        <hr>
+
+        <p><strong>Account Name:</strong> St Jude Satellite SHG</p>
+        <p><strong>Account Number:</strong> 000-123-456-789</p>
+        <p><strong>Bank:</strong> Cooperative Bank</p>
+
+        <small class="text-danger">
+            ⚠ All contributions must be made to the official SHG account only
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}

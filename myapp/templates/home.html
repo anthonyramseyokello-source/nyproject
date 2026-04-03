@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="text-center p-5" style="background: linear-gradient(to right, #0f172a, #1d4ed8); border-radius: 15px;">
+    <h1>💰 St Jude Satellite Self Help Group</h1>
+    <p>Empowering Members Through Savings, Loans & Financial Discipline 🤝</p>
+
+    <a href="/register/" class="btn btn-success mt-3 px-4 py-2" style="border-radius:10px;">
+        Join Now
+    </a>
+</div>
+
+<div class="container mt-4">
+
+    <!-- ABOUT -->
+    <div class="card p-4 text-dark mb-4">
+        <h3>📌 About Our SHG</h3>
+        <p>
+            St Jude Satellite Self Help Group is a community-based financial support group
+            dedicated to empowering members through savings, loans, and unity.
+            Our goal is to promote financial independence and discipline among all members.
+        </p>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="row text-center mb-4">
+
+        <div class="col-md-4">
+            <div class="card p-3 text-dark">
+                <h4>👥 Members</h4>
+                <p>Active registered members in the group</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-dark">
+                <h4>💰 Savings</h4>
+                <p>Consistent weekly & monthly contributions</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-dark">
+                <h4>📊 Loans</h4>
+                <p>Affordable support loans for members</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MEMBERS & CONTRIBUTIONS -->
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="card p-3 text-dark">
+                <h4>👥 Members List</h4>
+                <hr>
+
+                {% for m in members %}
+                    <p>✅ {{ m.name }} - {{ m.phone }}</p>
+                {% empty %}
+                    <p>No members registered yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 text-dark">
+                <h4>💵 Contributions</h4>
+                <hr>
+
+                {% for c in contributions %}
+                    <p>💰 {{ c.member.name }} - Ksh {{ c.amount }}</p>
+                {% empty %}
+                    <p>No contributions recorded yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INSPIRATION -->
+    <div class="card p-4 text-dark mt-4 text-center">
+        <h4>⛪ Inspiration</h4>
+        <p>
+            We draw inspiration from Servant of God Cardinal Maurice Otunga,
+            who lived a life of faith, service, and dedication to community development.
+        </p>
+    </div>
+
+    <!-- MOTIVATION -->
+    <div class="card p-4 text-dark mt-4 text-center">
+        <h4>🚀 Motivation</h4>
+        <p>
+            “A strong SHG is built on trust, discipline, and unity.
+            Every member matters, every contribution counts, and every step leads to success.”
+        </p>
+
+        <div class="mt-3">
+            <span class="badge bg-success">Savings</span>
+            <span class="badge bg-primary">Loans</span>
+            <span class="badge bg-warning text-dark">Unity</span>
+            <span class="badge bg-danger">Growth</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center p-3 mt-4" style="background:#0b0f19; color:white;">
+    © 2026 St Jude Satellite SHG | Built with Django ❤️
+</footer>
+
+{% endblock %}

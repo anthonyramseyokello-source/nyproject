@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>St Jude Satellite SHG</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        .navbar {
+            background-color: #0b1220;
+        }
+
+        .btn-register {
+            background: #22c55e;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            background: #0b0f19;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">🌿 St Jude SHG</a>
+
+        <div>
+            <a href="/" style="color:white; margin-right:15px;">Home</a>
+            <a href="/about/" style="color:white; margin-right:15px;">About</a>
+            <a href="/contact/" style="color:white; margin-right:15px;">Contact</a>
+            <a href="/loans/" style="color:white; margin-right:15px;">Loans</a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT GOES HERE -->
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    © 2026 St Jude SHG
+</footer>
+
+</body>
+</html>
